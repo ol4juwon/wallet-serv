@@ -71,10 +71,13 @@ export class WalletsController {
   @Get(':id')
   async findOne(@Response() res,@Request() req, @Param('id') id: string) {
      try {
-      const data = await this.walletsService.getWalletById(+id, req.user);
+      const { error, data } = await this.walletsService.getWalletById(+id, req.user);
+      if(error)
+        return res.status(error.code || 400).json(error);
+
       return res.status(200).json(data);
     } catch (error) {
       return res.status(500).json(error);
-    } 
+    }
   }
 }
